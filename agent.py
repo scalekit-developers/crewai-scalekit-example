@@ -8,7 +8,7 @@ Three agents collaborate to triage a Gmail inbox:
   2. Prioritizer   — classifies emails by urgency
   3. Draft Writer  — generates reply drafts for high-priority items
 
-Gmail access is handled by Scalekit AgentKit via MCP.
+Gmail access is handled by Scalekit via MCP.
 """
 
 import os
@@ -54,7 +54,7 @@ _schema_mod._json_schema_to_pydantic_type = _patched
 scalekit_client = scalekit.client.ScalekitClient(
     client_id=os.getenv("SCALEKIT_CLIENT_ID"),
     client_secret=os.getenv("SCALEKIT_CLIENT_SECRET"),
-    env_url=os.getenv("SCALEKIT_ENV_URL"),
+    env_url=os.getenv("SCALEKIT_ENVIRONMENT_URL"),
 )
 actions = scalekit_client.actions
 

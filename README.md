@@ -8,7 +8,7 @@ A multi-agent CrewAI crew that triages a Gmail inbox using Scalekit-authenticate
 - **Prioritizer** — classifies each email as high, medium, or low priority based on sender, subject, and urgency cues
 - **Draft Writer** — generates concise reply drafts for high-priority emails only
 
-All Gmail access is authenticated through [Scalekit AgentKit](https://docs.scalekit.com/agentkit/overview/). Scalekit handles OAuth token storage, refresh, and tool execution via MCP — your code never touches raw tokens.
+All Gmail access is authenticated through [Scalekit](https://docs.scalekit.com/agentkit/overview/). Scalekit handles OAuth token storage, refresh, and tool execution via MCP — your code never touches raw tokens.
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 
@@ -43,7 +43,7 @@ cp .env.example .env
 
 | Variable | Where to find it |
 |---|---|
-| `SCALEKIT_ENV_URL` | Dashboard → Settings → Environment URL |
+| `SCALEKIT_ENVIRONMENT_URL` | Dashboard → Settings → Environment URL |
 | `SCALEKIT_CLIENT_ID` | Dashboard → API Credentials |
 | `SCALEKIT_CLIENT_SECRET` | Dashboard → API Credentials |
 | `SCALEKIT_MCP_CONFIG_NAME` | Dashboard → AgentKit → MCP Configs (config name) |
@@ -124,10 +124,10 @@ crewai-scalekit-example/
 
 - [AgentKit overview](https://docs.scalekit.com/agentkit/overview/)
 - [Configure a connection](https://docs.scalekit.com/agentkit/connections/)
-- [Generate user MCP URLs](https://docs.scalekit.com/agentkit/mcp/generate-user-urls/)
+- [Configure MCP server](https://docs.scalekit.com/agentkit/mcp/configure-mcp-server/)
 - [All supported connectors](https://docs.scalekit.com/agentkit/connectors/)
 - [CrewAI documentation](https://docs.crewai.com/)
-- [agent-auth-examples](https://github.com/scalekit-developers/agent-auth-examples) — more framework examples
+- [agentkit-examples](https://github.com/scalekit-developers/agentkit-examples) — more framework examples
 
 ## License
 

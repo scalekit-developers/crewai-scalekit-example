@@ -8,11 +8,10 @@ Three agents collaborate to triage a Gmail inbox:
   2. Prioritizer   — classifies emails by urgency
   3. Draft Writer  — generates reply drafts for high-priority items
 
-Gmail access is handled by Scalekit AgentKit via MCP.
+Gmail access is handled by Scalekit via MCP.
 """
 
 import os
-from typing import Any, Optional
 
 import scalekit.client
 from crewai import Agent, Crew, LLM, Process, Task
@@ -22,39 +21,13 @@ from dotenv import find_dotenv, load_dotenv
 load_dotenv(find_dotenv())
 
 # ---------------------------------------------------------------------------
-# CrewAI schema patch — Scalekit tool schemas include nullable fields
-# (e.g. {"type": ["string", "null"]}), which CrewAI's built-in JSON Schema
-# converter does not handle. This patch adds support for nullable types.
-# ---------------------------------------------------------------------------
-import crewai.utilities.pydantic_schema_utils as _schema_mod
-
-_orig = _schema_mod._json_schema_to_pydantic_type
-
-
-def _patched(json_schema: dict[str, Any], root_schema: dict[str, Any], **kwargs: Any) -> Any:
-    type_ = json_schema.get("type")
-    if isinstance(type_, list):
-        non_null = [t for t in type_ if t != "null"]
-        has_null = "null" in type_
-        inner = _orig(
-            {**json_schema, "type": non_null[0] if non_null else "string"},
-            root_schema,
-            **kwargs,
-        )
-        return Optional[inner] if has_null else inner
-    return _orig(json_schema, root_schema, **kwargs)
-
-
-_schema_mod._json_schema_to_pydantic_type = _patched
-
-# ---------------------------------------------------------------------------
 # Scalekit client
 # ---------------------------------------------------------------------------
 
 scalekit_client = scalekit.client.ScalekitClient(
     client_id=os.getenv("SCALEKIT_CLIENT_ID"),
     client_secret=os.getenv("SCALEKIT_CLIENT_SECRET"),
-    env_url=os.getenv("SCALEKIT_ENV_URL"),
+    env_url=os.getenv("SCALEKIT_ENVIRONMENT_URL"),
 )
 actions = scalekit_client.actions
 

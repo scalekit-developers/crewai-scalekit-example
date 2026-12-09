@@ -1,4 +1,8 @@
-crewai>=0.108.0
-crewai-tools>=0.45.0
-scalekit-sdk-python
-python-dotenv
+# crewai 1.7+ caps pydantic below 2.13, and the Scalekit SDK 2.x needs pydantic 2.13.4+,
+# so crewai stays on 1.6.x until a crewai release lifts that cap.
+crewai>=1.6.1,<1.7
+crewai-tools[mcp]>=1.6.1,<1.7
+# mcpadapt (crewai-tools' MCP adapter) imports streamablehttp_client, which mcp 2.x removed.
+mcp>=1.10.1,<2
+scalekit-sdk-python>=2.26.0,<3
+python-dotenv>=1.2.2
